@@ -20,6 +20,8 @@ from utils.audio_handle.audio_player import AUDIO_PLAYER
 from utils.audio_handle.playback_stream import PlaybackStream
 from utils.audio_handle.bgm_player import BGMPlayer
 from utils.audio_handle.ducking import clamp_ratio, duck_step
+from utils.night.ambient_player import AmbientPlayer
+from utils.night import night_audio
 import utils.my_global as my_global
 
 
@@ -30,6 +32,7 @@ class Audio:
     # pygame.mixer实例
     mixer_normal = None
     mixer_copywriting = None
+    ambient = None
 
     # 空闲 BGM（网易云）
     bgm = None
@@ -131,6 +134,15 @@ class Audio:
                 Audio.song_active,
             )
             Audio.bgm.start()
+
+            # 深夜电台：本地环境声。和 BGM 互斥，配置里只开一个。
+            if self.config.get("ambient", "enable"):
+                Audio.ambient = AmbientPlayer(
+                    self.config,
+                    Audio.speech_active,
+                    Audio.song_active,
+                )
+                Audio.ambient.start()
 
         # 旧版同步写法
         # threading.Thread(target=self.message_queue_thread).start()
@@ -1273,7 +1285,9 @@ class Audio:
                     return True
 
             voice_tmp_path = await self.voice_change(voice_tmp_path)
-            
+            # 深夜电台：3D 立体轻语后处理（就地覆盖，保持原来的临时文件清理逻辑）
+            voice_tmp_path = await asyncio.to_thread(night_audio.process, voice_tmp_path, self.config)
+
             # 更新音频路径
             data_json["voice_path"] = voice_tmp_path
 

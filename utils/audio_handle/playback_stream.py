@@ -73,7 +73,7 @@ class PlaybackStream:
     def load(self, path):
         self._path = path
 
-    def play(self):
+    def play(self, loops=0):
         if self._path is None:
             logger.error("播放前没有 load 音频路径")
             return
@@ -83,7 +83,7 @@ class PlaybackStream:
             logger.error("pygame mixer 未就绪，无法播放 %s" % self._path)
             return
 
-        self._channel.play(self._load_sound())
+        self._channel.play(self._load_sound(), loops)
 
     def stop(self):
         if self._channel is not None:

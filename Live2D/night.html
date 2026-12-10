@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>深夜电台 · 睡前陪伴</title>
+  <link rel="stylesheet" href="./night/night.css">
+</head>
+<body>
+  <div id="stage" data-layout="clean-portrait">
+    <div class="custom-bg" id="customBg"></div>
+    <div class="scene">
+      <div class="window">
+        <div class="sky">
+          <div class="moon"></div>
+          <div class="stars"></div>
+          <svg class="city" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="city-windows" width="26" height="34" patternUnits="userSpaceOnUse">
+                <rect x="7" y="10" width="4" height="6" fill="#ffcf8e" opacity="0.30"/>
+                <rect x="17" y="10" width="4" height="6" fill="#ffe0b0" opacity="0.16"/>
+              </pattern>
+              <clipPath id="city-clip">
+                <path d="M0,320 L0,250 L34,250 L34,214 L62,214 L62,236 L96,236 L96,178 L128,178 L128,205 L158,205 L158,150 L190,150 L190,196 L214,196 L214,168 L246,168 L246,232 L280,232 L280,190 L310,190 L310,120 L340,120 L340,170 L366,170 L366,142 L398,142 L398,210 L430,210 L430,182 L462,182 L462,238 L494,238 L494,196 L526,196 L526,160 L558,160 L558,204 L590,204 L590,132 L622,132 L622,180 L652,180 L652,222 L684,222 L684,192 L716,192 L716,154 L748,154 L748,208 L782,208 L782,176 L814,176 L814,230 L846,230 L846,188 L878,188 L878,148 L910,148 L910,198 L942,198 L942,236 L974,236 L974,262 L1000,262 L1000,320 Z"/>
+              </clipPath>
+            </defs>
+            <path fill="#03070e" d="M0,320 L0,250 L34,250 L34,214 L62,214 L62,236 L96,236 L96,178 L128,178 L128,205 L158,205 L158,150 L190,150 L190,196 L214,196 L214,168 L246,168 L246,232 L280,232 L280,190 L310,190 L310,120 L340,120 L340,170 L366,170 L366,142 L398,142 L398,210 L430,210 L430,182 L462,182 L462,238 L494,238 L494,196 L526,196 L526,160 L558,160 L558,204 L590,204 L590,132 L622,132 L622,180 L652,180 L652,222 L684,222 L684,192 L716,192 L716,154 L748,154 L748,208 L782,208 L782,176 L814,176 L814,230 L846,230 L846,188 L878,188 L878,148 L910,148 L910,198 L942,198 L942,236 L974,236 L974,262 L1000,262 L1000,320 Z"/>
+            <g clip-path="url(#city-clip)">
+              <rect x="0" y="0" width="1000" height="320" fill="url(#city-windows)"/>
+            </g>
+            <g fill="#02050a">
+              <rect x="322" y="88" width="4" height="34"/>
+              <rect x="600" y="100" width="4" height="34"/>
+              <rect x="896" y="120" width="3" height="30"/>
+            </g>
+            <circle cx="324" cy="86" r="3" fill="#ff9b7a" opacity="0.55"/>
+            <circle cx="602" cy="98" r="3" fill="#ff9b7a" opacity="0.45"/>
+          </svg>
+        </div>
+        <canvas id="rain"></canvas>
+        <div class="glass"></div>
+        <div class="sill"></div>
+      </div>
+      <div class="lamp-glow"></div>
+      <div class="vignette"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-cn">深夜电台</div>
+        <div class="brand-en">SLEEP RADIO</div>
+      </div>
+      <div class="clock">
+        <div id="time">23:48</div>
+        <div id="date">12月10日 周三</div>
+      </div>
+    </header>
+
+    <main class="center">
+      <div class="orb" id="orb">
+        <div class="halo"></div>
+        <div class="core"></div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="now"><span class="dot"></span>正在播放 · <span id="track">雨声</span></div>
+    </main>
+
+    <div class="caption" id="caption"></div>
+
+    <footer class="footer">
+      <div class="ai-label">AI 虚拟主播 · 小夜</div>
+      <div class="footer-line">不用急着睡，躺着也算休息</div>
+    </footer>
+  </div>
+  <script src="./night/night.js"></script>
+</body>
+</html>

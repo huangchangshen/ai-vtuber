@@ -129,6 +129,16 @@ def start_server():
         logger.error("程序初始化失败！")
         os._exit(0)
 
+    # 深夜电台：没人说话时自动读睡前故事
+    try:
+        if config.get("night", "story", "enable"):
+            from utils.night.story_player import StoryPlayer
+            my_handle.story_player = StoryPlayer(my_handle)
+            my_handle.story_player.start()
+    except Exception as e:
+        logger.error(traceback.format_exc())
+        logger.error(f"睡前故事播放器启动失败：{e}")
+
     # Live2D线程
     try:
         if config.get("live2d", "enable"):
